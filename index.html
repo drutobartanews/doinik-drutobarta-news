@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="দৈনিক দ্রুতবার্তা নিউজ — বাংলাদেশ ও বিশ্বের সর্বশেষ সংবাদ">
+<title>দৈনিক দ্রুতবার্তা নিউজ</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="topline"><div class="container"><span id="today"></span><span>সত্য, নিরপেক্ষতা ও দায়িত্বশীল সাংবাদিকতা</span></div></div>
+<header class="container masthead">
+  <a class="brand" href="index.html"><span class="brand-mark">দু</span><span><b>দৈনিক দ্রুতবার্তা নিউজ</b><small>সবার আগে, সঠিক সংবাদ</small></span></a>
+  <div class="head-tools"><input id="search" placeholder="খবর খুঁজুন..." aria-label="খবর খুঁজুন"><button id="searchBtn">খুঁজুন</button></div>
+</header>
+<nav class="main-nav"><div class="container nav-scroll" id="nav">
+<a class="selected" data-cat="সব" href="#">প্রচ্ছদ</a><a data-cat="জাতীয়" href="#">জাতীয়</a><a data-cat="রাজনীতি" href="#">রাজনীতি</a><a data-cat="সারাদেশ" href="#">সারাদেশ</a><a data-cat="আন্তর্জাতিক" href="#">আন্তর্জাতিক</a><a data-cat="খেলাধুলা" href="#">খেলাধুলা</a><a data-cat="বিনোদন" href="#">বিনোদন</a><a data-cat="অর্থনীতি" href="#">অর্থনীতি</a><a data-cat="শিক্ষা" href="#">শিক্ষা</a><a data-cat="প্রযুক্তি" href="#">প্রযুক্তি</a>
+</div></nav>
+<div class="ticker"><div class="container ticker-inner"><b>ব্রেকিং নিউজ</b><div id="tickerText">সর্বশেষ সংবাদ জানতে চোখ রাখুন দৈনিক দ্রুতবার্তা নিউজে</div></div></div>
+<main class="container">
+  <div id="notice" class="notice hidden"></div>
+  <section class="lead-layout">
+    <div id="lead" class="lead"><div class="placeholder">দৈনিক দ্রুতবার্তা নিউজ</div></div>
+    <div><h2 class="section-heading">সর্বশেষ খবর</h2><div id="latestMini" class="mini-list"></div></div>
+  </section>
+  <div class="columns">
+    <section><div class="section-heading-row"><h2 class="section-heading" id="feedTitle">সর্বশেষ সংবাদ</h2><span id="feedCount"></span></div><div id="feed" class="news-grid"></div><p id="empty" class="empty hidden">এই বিভাগে এখন কোনো সংবাদ নেই।</p></section>
+    <aside>
+      <section class="side-box"><h2 class="section-heading">পাঠকপ্রিয় সংবাদ</h2><ol id="popular" class="popular-list"></ol></section>
+      <section class="side-box"><h2 class="section-heading">বিভাগসমূহ</h2><div class="tags" id="categoryTags"></div></section>
+      <section class="side-box about"><h2 class="section-heading">আমাদের সম্পর্কে</h2><p>দৈনিক দ্রুতবার্তা নিউজ একটি বাংলা অনলাইন সংবাদমাধ্যম। যাচাইকৃত তথ্য, নির্ভরযোগ্য সূত্র এবং দায়িত্বশীল সংবাদ প্রকাশ আমাদের অঙ্গীকার।</p></section>
+    </aside>
+  </div>
+</main>
+<footer><div class="container footer-inner"><div><b>দৈনিক দ্রুতবার্তা নিউজ</b><p>সবার আগে, সঠিক সংবাদ</p></div><div><a href="admin.html">অ্যাডমিন লগইন</a><p>© <span id="year"></span> দৈনিক দ্রুতবার্তা নিউজ</p></div></div></footer>
+<script type="module" src="app.js"></script>
+</body></html>

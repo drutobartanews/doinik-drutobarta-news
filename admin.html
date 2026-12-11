@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Panel | দৈনিক দ্রুতবার্তা নিউজ</title><link rel="stylesheet" href="style.css"></head>
+<body class="admin-body">
+<header class="admin-header"><div class="container admin-head-inner"><a class="brand" href="index.html"><span class="brand-mark">দু</span><span><b>দৈনিক দ্রুতবার্তা নিউজ</b><small>কনটেন্ট ম্যানেজমেন্ট</small></span></a><a class="back-link" href="index.html">ওয়েবসাইট দেখুন ↗</a></div></header>
+<main class="container admin-main">
+<section id="loginPanel" class="panel login-panel"><h1>অ্যাডমিন লগইন</h1><p>অনুমোদিত অ্যাডমিন ইমেইল ও পাসওয়ার্ড দিয়ে প্রবেশ করুন।</p>
+<form id="loginForm"><label>ইমেইল<input type="email" id="email" required autocomplete="username"></label><label>পাসওয়ার্ড<input type="password" id="password" required autocomplete="current-password"></label><button class="primary">লগইন</button></form><p id="loginMsg" class="status"></p><small>প্রথমে Supabase সেটআপ করে Dashboard থেকে প্রথম Admin account তৈরি করুন।</small></section>
+<section id="dashboard" class="hidden">
+<div class="dashboard-title"><div><h1>অ্যাডমিন ড্যাশবোর্ড</h1><p id="whoami"></p></div><button id="logout" class="secondary">লগআউট</button></div>
+<div class="stats"><div class="stat"><b id="totalCount">০</b><span>মোট সংবাদ</span></div><div class="stat"><b id="publishedCount">০</b><span>প্রকাশিত</span></div><div class="stat"><b id="draftCount">০</b><span>ড্রাফট</span></div></div>
+<div class="admin-grid">
+<section class="panel"><h2 id="formTitle">নতুন সংবাদ প্রকাশ</h2><form id="newsForm">
+<input type="hidden" id="newsId">
+<label>সংবাদের শিরোনাম<input id="title" required maxlength="180" placeholder="সংবাদের শিরোনাম লিখুন"></label>
+<div class="form-two"><label>বিভাগ<select id="category"><option>জাতীয়</option><option>রাজনীতি</option><option>সারাদেশ</option><option>আন্তর্জাতিক</option><option>খেলাধুলা</option><option>বিনোদন</option><option>অর্থনীতি</option><option>শিক্ষা</option><option>প্রযুক্তি</option></select></label><label>লেখকের নাম<input id="author" value="দ্রুতবার্তা নিউজ ডেস্ক"></label></div>
+<label>সংক্ষিপ্ত বিবরণ<textarea id="excerpt" rows="3" maxlength="350" placeholder="সংবাদের সংক্ষিপ্ত পরিচিতি"></textarea></label>
+<label>বিস্তারিত সংবাদ<textarea id="body" rows="9" required placeholder="সম্পূর্ণ সংবাদ লিখুন..."></textarea></label>
+<label>ছবির URL (ঐচ্ছিক)<input id="image" type="url" placeholder="https://..."></label>
+<div class="form-two"><label class="check"><input id="breaking" type="checkbox"> ব্রেকিং নিউজে দেখান</label><label class="check"><input id="featured" type="checkbox"> প্রধান সংবাদ করুন</label></div>
+<div class="form-two"><button class="primary" type="submit" id="saveBtn">প্রকাশ করুন</button><button class="secondary" type="button" id="resetBtn">ফর্ম পরিষ্কার</button></div>
+<p id="formMsg" class="status"></p></form></section>
+<section class="panel"><div class="list-heading"><h2>সংবাদ পরিচালনা</h2><button id="refresh" class="secondary">রিফ্রেশ</button></div><div id="adminNews" class="admin-news-list"></div></section>
+</div>
+</section>
+</main>
+<script type="module" src="admin.js"></script>
+</body></html>
