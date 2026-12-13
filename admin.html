@@ -9,6 +9,15 @@
 <section id="dashboard" class="hidden">
 <div class="dashboard-title"><div><h1>অ্যাডমিন ড্যাশবোর্ড</h1><p id="whoami"></p></div><button id="logout" class="secondary">লগআউট</button></div>
 <div class="stats"><div class="stat"><b id="totalCount">০</b><span>মোট সংবাদ</span></div><div class="stat"><b id="publishedCount">০</b><span>প্রকাশিত</span></div><div class="stat"><b id="draftCount">০</b><span>ড্রাফট</span></div></div>
+<section class="panel live-admin-panel">
+<h2>লাইভ টিভি পরিচালনা</h2>
+<p>YouTube বা Facebook Live-এর পাবলিক ভিডিও লিংক দিন। লাইভ চালু করলে ওয়েবসাইটের লাইভ টিভি পেজে দেখা যাবে।</p>
+<form id="liveForm">
+<div class="form-two"><label>প্ল্যাটফর্ম<select id="livePlatform"><option value="youtube">YouTube</option><option value="facebook">Facebook</option></select></label><label class="check live-toggle"><input id="liveEnabled" type="checkbox"> লাইভ চালু করুন</label></div>
+<label>লাইভ ভিডিওর লিংক<input id="liveUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." required></label>
+<div class="form-two"><button class="primary" type="submit" id="liveSaveBtn">লাইভ সেটিংস সংরক্ষণ</button><a class="secondary live-preview-link" href="live.html" target="_blank" rel="noopener">লাইভ পেজ দেখুন ↗</a></div>
+<p id="liveMsg" class="status"></p>
+</form></section>
 <div class="admin-grid">
 <section class="panel"><h2 id="formTitle">নতুন সংবাদ প্রকাশ</h2><form id="newsForm">
 <input type="hidden" id="newsId">
