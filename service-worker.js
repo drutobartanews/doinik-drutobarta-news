@@ -1,4 +1,4 @@
-const CACHE_NAME = "drutobarta-static-v2";
+const CACHE_NAME = "drutobarta-static-v3";
 const APP_SHELL = ["./", "./index.html", "./style.css", "./app.js", "./manifest.webmanifest", "./videos.html", "./videos.js"];
 
 self.addEventListener("install", (event) => {

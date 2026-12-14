@@ -27,7 +27,7 @@ function render(){
  $("feed").innerHTML=published.map(card).join("");$("feedCount").textContent=published.length+"টি সংবাদ";
  $("popular").innerHTML=published.slice(0,5).map(n=>`<li><a href="article.html?id=${encodeURIComponent(n.id)}">${esc(n.title)}</a></li>`).join("");
  $("categoryTags").innerHTML=categories.map(c=>`<button data-cat="${c}">${c}</button>`).join("");
- const breaking=published.filter(n=>n.is_breaking);$("tickerText").textContent=breaking.length?breaking.map(n=>n.title).join("  •  "):"সর্বশেষ সংবাদ জানতে চোখ রাখুন দৈনিক দ্রুতবার্তা নিউজে";
+ const breaking=published.filter(n=>n.is_breaking);const ticker=$("tickerText");const tickerMessage=document.createElement("span");tickerMessage.className="ticker-message";tickerMessage.textContent=breaking.length?breaking.map(n=>n.title).join("  •  "):"সর্বশেষ সংবাদ জানতে চোখ রাখুন দৈনিক দ্রুতবার্তা নিউজে";ticker.replaceChildren(tickerMessage);
  $("notice").classList.toggle("hidden",configured);$("notice").textContent=configured?"":"ডেমো মোড চলছে। লাইভ সংবাদ ও Admin Panel চালু করতে SETUP.md অনুসরণ করে Supabase যুক্ত করুন।";
 }
 function filter(cat){document.querySelectorAll("#feed .news-card").forEach(el=>el.classList.toggle("hidden",cat!=="সব"&&!el.innerText.includes(cat)));$("feedTitle").textContent=cat==="সব"?"সর্বশেষ সংবাদ":cat+" সংবাদ";}
