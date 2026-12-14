@@ -18,6 +18,26 @@
 <div class="form-two"><button class="primary" type="submit" id="liveSaveBtn">লাইভ সেটিংস সংরক্ষণ</button><a class="secondary live-preview-link" href="live.html" target="_blank" rel="noopener">লাইভ পেজ দেখুন ↗</a></div>
 <p id="liveMsg" class="status"></p>
 </form></section>
+
+<section class="panel video-admin-panel">
+<h2>ভিডিও সংবাদ পরিচালনা</h2>
+<p>YouTube বা Facebook-এর পাবলিক ভিডিও লিংক দিন। ভিডিও ফাইল এখানে আপলোড হবে না, তাই আলাদা স্টোরেজ খরচ লাগবে না।</p>
+<form id="videoForm">
+<input type="hidden" id="videoId">
+<label>ভিডিওর শিরোনাম<input id="videoTitle" required maxlength="180" placeholder="ভিডিওর শিরোনাম লিখুন"></label>
+<div class="form-two"><label>বিভাগ<select id="videoCategory"><option>জাতীয়</option><option>রাজনীতি</option><option>সারাদেশ</option><option>আন্তর্জাতিক</option><option>খেলাধুলা</option><option>বিনোদন</option><option>অর্থনীতি</option><option>শিক্ষা</option><option>প্রযুক্তি</option></select></label><label>প্ল্যাটফর্ম<select id="videoPlatform"><option value="youtube">YouTube</option><option value="facebook">Facebook</option></select></label></div>
+<label>ভিডিও লিংক<input id="videoUrl" type="url" required placeholder="https://www.youtube.com/watch?v=..."></label>
+<label>ভিডিওর সংক্ষিপ্ত বিবরণ<textarea id="videoDescription" rows="3" maxlength="500" placeholder="ভিডিও সম্পর্কে সংক্ষেপে লিখুন"></textarea></label>
+<label>থাম্বনেইল ছবির URL (ঐচ্ছিক)<input id="videoThumbnail" type="url" placeholder="https://..."></label>
+<div class="form-two"><label>প্রকাশের অবস্থা<select id="videoStatus"><option value="published">প্রকাশিত</option><option value="draft">ড্রাফট</option></select></label><span></span></div>
+<div class="form-two"><button class="primary" id="videoSaveBtn" type="submit">ভিডিও প্রকাশ করুন</button><button class="secondary" id="videoResetBtn" type="button">ফর্ম পরিষ্কার</button></div>
+<p id="videoMsg" class="status"></p>
+</form>
+<div class="list-heading"><h2>প্রকাশিত ও ড্রাফট ভিডিও</h2><button id="videoRefresh" class="secondary" type="button">রিফ্রেশ</button></div>
+<div id="adminVideos" class="admin-news-list"></div>
+<p><a href="videos.html" target="_blank" rel="noopener">ভিডিও সংবাদ পেজ দেখুন ↗</a></p>
+</section>
+
 <div class="admin-grid">
 <section class="panel"><h2 id="formTitle">নতুন সংবাদ প্রকাশ</h2><form id="newsForm">
 <input type="hidden" id="newsId">

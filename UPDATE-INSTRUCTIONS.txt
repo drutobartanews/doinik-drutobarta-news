@@ -1,0 +1,15 @@
+দৈনিক দ্রুতবার্তা নিউজ — Motion ও Video News Update
+
+গুরুত্বপূর্ণ: config.js আপলোড/Replace করবেন না। এই আপডেটে config.js নেই।
+
+১) ZIP Extract করুন।
+২) GitHub repository doinik-drutobarta-news খুলুন → Add file → Upload files।
+৩) ZIP-এর ভেতরের ফাইলগুলো repository root-এ আপলোড করুন। icons ফোল্ডারসহ রাখুন।
+৪) নিচের ফাইলগুলো পুরোনো ফাইলের সঙ্গে Replace হবে: index.html, admin.html, admin.js, app.js, style.css, service-worker.js। নতুন ফাইল: videos.html, videos.js, video-schema.sql, UPDATE-INSTRUCTIONS.txt। manifest.webmanifest এবং icons একই থাকলেও আপলোড করলে সমস্যা নেই।
+৫) config.js কখনো Replace করবেন না। article.html, article.js, live.html, live.js-ও এই আপডেটে পরিবর্তন করা হয়নি; এগুলো থাকলে অক্ষত রাখুন।
+৬) Supabase Dashboard → SQL Editor → New query খুলে video-schema.sql-এর SQL রান করুন। Success হলে GitHub-এ Commit changes দিন।
+৭) ওয়েবসাইটে Videos পেজ খুলে পরীক্ষা করুন। Admin Panel-এ লগইন করে ভিডিও যোগ করুন।
+
+ভিডিও আপলোড নয়: এখানে YouTube/Facebook-এর লিংক embed হবে। এতে ভিডিওর জন্য আলাদা Storage বা paid hosting লাগবে না। ভিডিওটি অবশ্যই পাবলিক হতে হবে এবং embed অনুমতি থাকতে হবে।
+
+যদি কোনো ফাইল আপলোড করতে গিয়ে নামের conflict দেখায়, আগে থামুন এবং স্ক্রিনশট/বার্তাটি জানান। config.js কখনো মুছবেন না।

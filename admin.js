@@ -41,3 +41,43 @@ $("liveForm").addEventListener("submit",async e=>{
  if(error){msg("liveMsg",error.message,true);return;}
  msg("liveMsg",$("liveEnabled").checked?"লাইভ সেটিংস সংরক্ষিত। ওয়েবসাইটে লাইভ চালু হয়েছে।":"লাইভ সেটিংস সংরক্ষিত। ওয়েবসাইটে লাইভ বন্ধ আছে।");
 });
+
+
+// Video news manager: stores only public YouTube/Facebook links (no paid file storage).
+function videoEmbed(platform,url){
+ let u;try{u=new URL(url);}catch{return null;}
+ const host=u.hostname.toLowerCase().replace(/^www\./,"");
+ if(platform==="youtube"){
+  let id="";if(host==="youtu.be")id=u.pathname.split("/").filter(Boolean)[0]||"";
+  else if(host==="youtube.com"||host==="m.youtube.com"||host==="youtube-nocookie.com"){const parts=u.pathname.split("/").filter(Boolean);if(u.searchParams.get("v"))id=u.searchParams.get("v");else if(["live","embed","shorts"].includes(parts[0]))id=parts[1]||"";}
+  return id?{embed:`https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?rel=0`,thumb:`https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg`}:null;
+ }
+ if(platform==="facebook"&&(host==="facebook.com"||host.endsWith(".facebook.com")||host==="fb.watch")){return {embed:`https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(url)}&show_text=false`,thumb:""};}
+ return null;
+}
+function resetVideo(){editingVideo=null;$("videoForm").reset();$("videoId").value="";$("videoSaveBtn").textContent="ভিডিও প্রকাশ করুন";msg("videoMsg","");}
+let editingVideo=null;
+$("videoResetBtn").addEventListener("click",resetVideo);
+$("videoForm").addEventListener("submit",async e=>{
+ e.preventDefault();if(!db)return;
+ const platform=$("videoPlatform").value,url=$("videoUrl").value.trim();const parsed=videoEmbed(platform,url);
+ if(!parsed){msg("videoMsg",platform==="youtube"?"সঠিক YouTube ভিডিও লিংক দিন।":"সঠিক Facebook ভিডিও লিংক দিন।",true);return;}
+ const payload={title:$("videoTitle").value.trim(),category:$("videoCategory").value,platform,video_url:url,description:$("videoDescription").value.trim(),thumbnail_url:$("videoThumbnail").value.trim()||parsed.thumb||null,status:$("videoStatus").value,updated_at:new Date().toISOString()};
+ $("videoSaveBtn").disabled=true;msg("videoMsg","সংরক্ষণ হচ্ছে...");
+ const result=editingVideo?await db.from("videos").update(payload).eq("id",editingVideo):await db.from("videos").insert(payload);
+ $("videoSaveBtn").disabled=false;if(result.error){msg("videoMsg",result.error.message,true);return;}
+ msg("videoMsg",payload.status==="published"?"ভিডিও প্রকাশিত হয়েছে।":"ভিডিও ড্রাফট হিসেবে সংরক্ষিত হয়েছে।");resetVideo();await loadVideos();
+});
+async function loadVideos(){
+ if(!db)return;const {data,error}=await db.from("videos").select("*").order("created_at",{ascending:false});
+ if(error){$("adminVideos").textContent="ভিডিও তালিকা লোড হয়নি: "+error.message;return;}
+ $("adminVideos").innerHTML=(data||[]).map(v=>`<div class="admin-news-item"><div><b>${esc(v.title)}</b><small>${esc(v.category)} · ${v.platform==="youtube"?"YouTube":"Facebook"} · ${v.status==="draft"?"ড্রাফট":"প্রকাশিত"}</small></div><div class="item-actions"><button class="secondary" data-video-edit="${v.id}">সম্পাদনা</button><button class="danger" data-video-delete="${v.id}">মুছুন</button></div></div>`).join("")||"<p>এখনো কোনো ভিডিও যোগ করা হয়নি।</p>";
+}
+$("adminVideos").addEventListener("click",async e=>{
+ const edit=e.target.closest("[data-video-edit]"),del=e.target.closest("[data-video-delete]");
+ if(edit){const {data,error}=await db.from("videos").select("*").eq("id",edit.dataset.videoEdit).single();if(error){msg("videoMsg",error.message,true);return;}editingVideo=data.id;$("videoId").value=data.id;$("videoTitle").value=data.title;$("videoCategory").value=data.category;$("videoPlatform").value=data.platform;$("videoUrl").value=data.video_url;$("videoDescription").value=data.description||"";$("videoThumbnail").value=data.thumbnail_url||"";$("videoStatus").value=data.status;$("videoSaveBtn").textContent="পরিবর্তন সংরক্ষণ";document.querySelector(".video-admin-panel").scrollIntoView({behavior:"smooth"});}
+ if(del){if(!confirm("এই ভিডিওটি মুছে ফেলবেন?"))return;const {error}=await db.from("videos").delete().eq("id",del.dataset.videoDelete);if(error)alert(error.message);else loadVideos();}
+});
+$("videoRefresh").addEventListener("click",loadVideos);
+const originalShowUser=showUser;
+showUser=function(user){originalShowUser(user);loadVideos();};
