@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="দৈনিক দ্রুতবার্তা নিউজ — বাংলাদেশ ও বিশ্বের সর্বশেষ সংবাদ">
+<meta name="theme-color" content="#c8102e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>দৈনিক দ্রুতবার্তা নিউজ</title>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -34,4 +38,5 @@
 </main>
 <footer><div class="container footer-inner"><div><b>দৈনিক দ্রুতবার্তা নিউজ</b><p>সবার আগে, সঠিক সংবাদ</p></div><div><a href="admin.html">অ্যাডমিন লগইন</a><p>© <span id="year"></span> দৈনিক দ্রুতবার্তা নিউজ</p></div></div></footer>
 <script type="module" src="app.js"></script>
+<script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(err => console.error("Service worker registration failed:", err))); }</script>
 </body></html>
