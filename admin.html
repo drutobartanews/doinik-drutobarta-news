@@ -45,7 +45,9 @@
 <div class="form-two"><label>বিভাগ<select id="category"><option>জাতীয়</option><option>রাজনীতি</option><option>সারাদেশ</option><option>আন্তর্জাতিক</option><option>খেলাধুলা</option><option>বিনোদন</option><option>অর্থনীতি</option><option>শিক্ষা</option><option>প্রযুক্তি</option></select></label><label>লেখকের নাম<input id="author" value="দ্রুতবার্তা নিউজ ডেস্ক"></label></div>
 <label>সংক্ষিপ্ত বিবরণ<textarea id="excerpt" rows="3" maxlength="350" placeholder="সংবাদের সংক্ষিপ্ত পরিচিতি"></textarea></label>
 <label>বিস্তারিত সংবাদ<textarea id="body" rows="9" required placeholder="সম্পূর্ণ সংবাদ লিখুন..."></textarea></label>
-<label>ছবির URL (ঐচ্ছিক)<input id="image" type="url" placeholder="https://..."></label>
+<label>ছবির URL (ঐচ্ছিক)<input id="image" type="url" placeholder="https://... দিলে এই URL-টিই ব্যবহার হবে"></label>
+<label>অথবা কম্পিউটার/মোবাইল থেকে ছবি আপলোড করুন (সর্বোচ্চ ৫ MB)<input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></label>
+<p id="imageUploadMsg" class="status">URL অথবা একটি ছবি দিন। দুটো দিলে URL ব্যবহার হবে।</p>
 <div class="form-two"><label class="check"><input id="breaking" type="checkbox"> ব্রেকিং নিউজে দেখান</label><label class="check"><input id="featured" type="checkbox"> প্রধান সংবাদ করুন</label></div>
 <div class="form-two"><button class="primary" type="submit" id="saveBtn">প্রকাশ করুন</button><button class="secondary" type="button" id="resetBtn">ফর্ম পরিষ্কার</button></div>
 <p id="formMsg" class="status"></p></form></section>
