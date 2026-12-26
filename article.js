@@ -30,100 +30,161 @@ function formatDate(date) {
 
 function addDesign() {
   const style = document.createElement("style");
+
   style.textContent = `
     .article-main {
-      max-width: 1160px !important;
+      max-width: 1200px !important;
     }
+
     .article-page-layout {
       display: grid;
-      grid-template-columns: minmax(0, 2fr) minmax(270px, 1fr);
-      gap: 28px;
+      grid-template-columns: minmax(0, 2fr) minmax(290px, 1fr);
+      gap: 30px;
       align-items: start;
     }
+
     .article-page-layout > .article {
       min-width: 0;
     }
+
     .article-sidebar {
       position: sticky;
-      top: 15px;
+      top: 18px;
       min-width: 0;
     }
+
     .article-side-box {
-      border: 1px solid #e7e7e7;
-      border-radius: 5px;
-      padding: 14px;
-      margin: 10px 0 18px;
+      border: 1px solid #e5e5e5;
+      border-radius: 7px;
+      padding: 15px;
+      margin: 0 0 20px;
       background: #fff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.045);
     }
+
     .article-side-heading {
       font-size: 19px;
+      font-weight: 700;
+      color: #222;
       margin: 0 0 12px;
-      padding: 7px 10px;
-      border-left: 4px solid #c8102e;
-      background: #f5f5f5;
+      padding: 9px 11px;
+      border-left: 5px solid #c8102e;
+      background: #f7f7f7;
+      border-radius: 3px;
     }
+
     .article-side-item {
       display: flex;
-      gap: 10px;
-      padding: 11px 0;
+      gap: 11px;
+      padding: 12px 0;
       border-bottom: 1px solid #eee;
       text-decoration: none;
-      color: #181818;
+      color: #222;
       align-items: flex-start;
+      transition: background .2s ease;
     }
+
     .article-side-item:last-child {
       border-bottom: 0;
     }
+
+    .article-side-item:hover {
+      background: #fafafa;
+    }
+
     .article-side-item img {
-      width: 92px;
-      height: 68px;
-      flex: 0 0 92px;
+      width: 100px;
+      height: 74px;
+      flex: 0 0 100px;
       object-fit: cover;
-      border-radius: 4px;
+      border-radius: 5px;
       background: #eee;
     }
+
     .article-side-item b {
       display: block;
       font-size: 15px;
-      line-height: 1.45;
+      line-height: 1.5;
+      font-weight: 600;
+      color: #222;
+      transition: color .2s ease;
     }
+
+    .article-side-item:hover b {
+      color: #c8102e;
+    }
+
     .article-side-item small {
       display: block;
       color: #888;
       font-size: 11px;
-      margin-top: 5px;
+      margin-top: 6px;
     }
-    .article-side-item:hover b {
-      color: #c8102e;
-    }
+
     .article-breaking-tag {
       display: inline-block;
       background: #c8102e;
-      color: white;
+      color: #fff;
       font-size: 11px;
-      padding: 2px 6px;
+      font-weight: 700;
+      padding: 3px 7px;
       border-radius: 3px;
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
+
     .article-side-empty {
-      color: #777;
+      color: #888;
       font-size: 13px;
+      padding: 8px 0;
     }
+
+    @media(max-width:900px) {
+      .article-page-layout {
+        grid-template-columns: minmax(0, 1.7fr) minmax(250px, 1fr);
+        gap: 18px;
+      }
+
+      .article-side-item img {
+        width: 82px;
+        height: 65px;
+        flex-basis: 82px;
+      }
+
+      .article-side-item b {
+        font-size: 14px;
+      }
+    }
+
     @media(max-width:760px) {
       .article-page-layout {
         grid-template-columns: 1fr;
-        gap: 10px;
+        gap: 12px;
       }
+
       .article-sidebar {
         position: static;
       }
+
+      .article-side-box {
+        padding: 12px;
+      }
+
+      .article-side-heading {
+        font-size: 18px;
+      }
+
       .article-side-item img {
         width: 105px;
         height: 76px;
         flex-basis: 105px;
       }
+
+      .article-side-item b {
+        font-size: 15px;
+      }
     }
   `;
+
   document.head.appendChild(style);
 
   const main = root.closest("main");
@@ -132,6 +193,7 @@ function addDesign() {
   const sidebar = document.createElement("aside");
   sidebar.id = "articleSidebar";
   sidebar.className = "article-sidebar";
+
   sidebar.innerHTML = `
     <div class="article-side-box">
       <h2 class="article-side-heading">সর্বশেষ সংবাদ</h2>
@@ -140,6 +202,7 @@ function addDesign() {
   `;
 
   root.classList.add("article");
+
   const layout = document.createElement("div");
   layout.className = "article-page-layout";
 
@@ -156,9 +219,10 @@ function newsItem(n) {
 
   return `
     <a class="article-side-item" href="${link}">
-      ${img
-        ? `<img src="${img}" alt="${esc(n.title)}" loading="lazy">`
-        : `<div style="width:92px;height:68px;flex:0 0 92px;background:#eee;border-radius:4px"></div>`
+      ${
+        img
+          ? `<img src="${img}" alt="${esc(n.title)}" loading="lazy">`
+          : `<div style="width:100px;height:74px;flex:0 0 100px;background:#eee;border-radius:5px"></div>`
       }
       <span>
         ${n.is_breaking ? `<span class="article-breaking-tag">ব্রেকিং</span>` : ""}
@@ -173,9 +237,10 @@ function renderSection(title, items) {
   return `
     <section class="article-side-box">
       <h2 class="article-side-heading">${title}</h2>
-      ${items.length
-        ? items.map(newsItem).join("")
-        : `<p class="article-side-empty">এখন কোনো সংবাদ নেই।</p>`
+      ${
+        items.length
+          ? items.map(newsItem).join("")
+          : `<p class="article-side-empty">এখন কোনো সংবাদ নেই।</p>`
       }
     </section>
   `;
@@ -246,9 +311,10 @@ async function run() {
         ${esc(formatDate(current.created_at))}
       </p>
 
-      ${safeImage(current.image_url)
-        ? `<img class="article-image" src="${safeImage(current.image_url)}" alt="${esc(current.title)}">`
-        : ""
+      ${
+        safeImage(current.image_url)
+          ? `<img class="article-image" src="${safeImage(current.image_url)}" alt="${esc(current.title)}">`
+          : ""
       }
 
       <p class="article-excerpt">${esc(current.excerpt || "")}</p>
