@@ -34,3 +34,18 @@
 .video-card-body{padding:14px}.video-card-body h2{font-size:19px;line-height:1.4;margin:5px 0}.video-card-body p{font-size:14px;line-height:1.6;color:#666;margin:5px 0}.video-card-body small{font-size:12px;color:#888}
 @media(max-width:650px){.home-feature-links,.video-grid{grid-template-columns:1fr}.home-feature-links .live-home-link{flex-wrap:wrap}.videos-home-link{min-height:54px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+/* Smooth and continuous Breaking News ticker */
+.ticker-inner {
+  overflow: hidden;
+}
+
+.ticker-inner #tickerText {
+  overflow: hidden;
+}
+
+.ticker-message {
+  display: inline-block;
+  min-width: max-content;
+  animation: ticker-move 120s linear infinite !important;
+  animation-delay: 0s !important;
+}
