@@ -49,3 +49,40 @@
   animation: ticker-move 120s linear infinite !important;
   animation-delay: 0s !important;
 }
+
+/* Continuous slow Breaking News ticker */
+.ticker-inner #tickerText {
+  overflow: hidden;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ticker-message {
+  display: flex !important;
+  width: max-content;
+  min-width: max-content;
+  white-space: nowrap;
+  animation: ticker-continuous 75s linear infinite !important;
+  animation-delay: 0s !important;
+  will-change: transform;
+}
+
+.ticker-message span {
+  display: inline-block;
+  flex-shrink: 0;
+  padding-right: 45px;
+}
+
+@keyframes ticker-continuous {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-inner:hover .ticker-message {
+  animation-play-state: paused;
+}
+
