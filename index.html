@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="style.css">
 
 <style>
+/* Homepage banner */
 .homepage-banner {
   width: 100%;
   margin: 15px auto;
@@ -30,10 +31,29 @@
   object-fit: contain;
 }
 
+/* Header logo */
+.masthead .brand {
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+}
+
+.masthead .brand img {
+  display: block;
+  width: 320px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
 @media(max-width:600px) {
   .homepage-banner {
     margin: 10px auto;
     border-radius: 3px;
+  }
+
+  .masthead .brand img {
+    width: 230px;
   }
 }
 </style>
@@ -50,9 +70,10 @@
 
 <header class="container masthead">
   <a class="brand" href="index.html">
-    <img src="doinik-drutobarta-logo.png"
-         alt="দৈনিক দ্রুতবার্তা নিউজ"
-         style="width:320px;max-width:100%;height:auto;object-fit:contain;">
+    <img
+      src="./logo.png"
+      alt="দৈনিক দ্রুতবার্তা নিউজ"
+    >
   </a>
 
   <div class="head-tools">
@@ -61,7 +82,7 @@
   </div>
 </header>
 
-<!-- নতুন হোমপেজ ব্যানার -->
+<!-- Homepage banner -->
 <div class="container homepage-banner">
   <img
     src="./দৈনিক দ্রুতবার্তা নিউজ ব্যানার.png"
@@ -133,6 +154,7 @@
       </div>
 
       <div id="feed" class="news-grid"></div>
+
       <p id="empty" class="empty hidden">
         এই বিভাগে এখন কোনো সংবাদ নেই।
       </p>
